@@ -32,7 +32,7 @@ def clean_fuel_data(fecha_actualizacion: str, raw_stations: list[dict]) -> pd.Da
     """Limpia y normaliza los registros en bruto de la API del Ministerio."""
     df = pd.DataFrame(raw_stations)
 
-    # 1. Filtrar y renombrar columnas
+    # Filtrar y renombrar columnas
     df = df[list(COLUMN_MAPPING.keys())].rename(columns=COLUMN_MAPPING)
 
     # 2. Normalizar campos de texto
@@ -42,7 +42,7 @@ def clean_fuel_data(fecha_actualizacion: str, raw_stations: list[dict]) -> pd.Da
 
     df["brand"] = df["brand"].str.upper()
 
-    # 3. Convertir precios y coordenadas a formato numérico (float)
+    # Convertir precios y coordenadas a formato numérico (float)
     for col in NUMERIC_COLS:
         df[col] = (
             df[col]
@@ -52,7 +52,7 @@ def clean_fuel_data(fecha_actualizacion: str, raw_stations: list[dict]) -> pd.Da
         )
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    # 4. Eliminar registros sin ubicación o sin ningún precio
+    # Eliminar registros sin ubicación o sin ningún precio
     df = df.dropna(subset=["station_id", "latitude", "longitude"])
     price_cols = [
         "price_gasoline_95",
@@ -62,7 +62,7 @@ def clean_fuel_data(fecha_actualizacion: str, raw_stations: list[dict]) -> pd.Da
     ]
     df = df.dropna(subset=price_cols, how="all")
 
-    # 5. Añadir trazabilidad y tipado final
+    # Añadir trazabilidad y tipado final
     df["updated_at"] = fecha_actualizacion
     df["station_id"] = df["station_id"].astype(int)
 
