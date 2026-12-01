@@ -18,7 +18,7 @@ from src.services.station_search import DB_PATH, VALID_FUELS, recommend_best_sta
 UPDATE_INTERVAL_SECONDS = 30 * 60  # 30 minutos
 
 
-def run_etl_pipeline() -> int:
+def run_etl_pipeline() -> int: 
     """Ejecuta el pipeline completo: Extract -> Transform -> Load."""
     fecha, raw_data = fetch_fuel_stations()
     df_clean = clean_fuel_data(fecha, raw_data)
