@@ -44,12 +44,14 @@ def recommend_best_stations(
     max_km: float = 15.0,
     max_detour_km: float | None = 5.0,
     max_detour_minutes: float | None = 10.0,
+    max_minutes: float | None = None,
     limit: int = 5,
     db_path: Path = DB_PATH,
 ) -> list[dict]:
     """
     Recomienda las gasolineras más rentables:
-    - Modo Normal (sin destino): máximo `max_km` hasta la gasolinera.
+    - Modo Normal (sin destino): máximo `max_km` Y (si se indica) `max_minutes`
+      hasta la gasolinera.
     - Modo Viaje (con destino): filtra por `max_detour_km` Y `max_detour_minutes`.
     """
     if fuel not in VALID_FUELS:
@@ -66,6 +68,11 @@ def recommend_best_stations(
         detour_limits.append(max_detour_minutes / ROAD_MINUTES_PER_KM)
     effective_max_detour_km = min(detour_limits) if detour_limits else 10.0
 
+    # Radio efectivo en modo normal: el más restrictivo entre km y minutos
+    effective_max_km = max_km
+    if max_minutes is not None:
+        effective_max_km = min(max_km, max_minutes / ROAD_MINUTES_PER_KM)
+
     # 1. Definimos el rectángulo de búsqueda en SQL
     if has_destination:
         margin = effective_max_detour_km / 111.0
@@ -75,8 +82,8 @@ def recommend_best_stations(
         max_lon = max(lon, dest_lon) + margin
         direct_distance = haversine_km(lat, lon, dest_lat, dest_lon)
     else:
-        lat_margin = max_km / 111.0
-        lon_margin = max_km / (111.0 * math.cos(math.radians(lat)))
+        lat_margin = effective_max_km / 111.0
+        lon_margin = effective_max_km / (111.0 * math.cos(math.radians(lat)))
         min_lat, max_lat = lat - lat_margin, lat + lat_margin
         min_lon, max_lon = lon - lon_margin, lon + lon_margin
         direct_distance = 0.0
@@ -106,7 +113,7 @@ def recommend_best_stations(
             if extra_km > effective_max_detour_km:
                 continue
         else:
-            if dist_from_origin > max_km:
+            if dist_from_origin > effective_max_km:
                 continue
             extra_km = dist_from_origin
 

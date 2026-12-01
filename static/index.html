@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta y Ahorro · Gasolineras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">  <style>
+    :root {
+      --forest-950: #06150D;
+      --forest-900: #0B1F14;
+      --forest-800: #12301F;
+      --forest-700: #1A4A2E;
+      --green-600: #1F7A4D;
+      --green-500: #2E9B63;
+      --lime: #9BEA6B;
+      --lime-soft: #E9F9DC;
+      --white: #FFFFFF;
+      --ink: #0B1F14;
+      --muted: #5E6F64;
+      --line: #DDE6DF;
+      --field: #F4F8F5;
+      --font-display: 'Sora', system-ui, sans-serif;
+      --font-display: 'Outfit', system-ui, sans-serif;
+
+      /* Para usar tu propia foto: guarda una imagen como hero.jpg junto a este archivo */
+      --hero-photo: url("hero.jpg");
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--forest-950);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(6,21,13,.92) 0%, rgba(6,21,13,.62) 48%, rgba(6,21,13,.18) 100%),
+        linear-gradient(180deg, rgba(6,21,13,.25) 0%, rgba(6,21,13,.0) 35%, rgba(6,21,13,.96) 100%),
+        var(--hero-photo) center / cover no-repeat,
+        /* Escena de respaldo si no hay foto: cielo verdoso + colinas + carretera */
+        radial-gradient(ellipse 60% 40% at 78% 62%, rgba(155,234,107,.30), transparent 70%),
+        linear-gradient(180deg, #274E3A 0%, #1B4030 38%, #12301F 62%, #0B1F14 100%);
+    }
+    /* Franja de carretera decorativa (solo visible sin foto) */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -10%; right: -10%; bottom: 0;
+      height: 34%;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 80px, rgba(255,255,255,.22) 80px 140px) center 62% / 100% 3px no-repeat,
+        linear-gradient(180deg, transparent, rgba(6,21,13,.7));
+      transform: perspective(500px) rotateX(38deg);
+      transform-origin: bottom;
+      opacity: .55;
+      pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 2; }
+
+    /* Navegación */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 26px clamp(20px, 5vw, 64px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -.04em;
+      font-style: italic;
+    }
+    .logo-mark {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: var(--forest-950);
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.82);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-btn {
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,.55);
+      font-size: .9rem;
+      font-weight: 500;
+      transition: all .2s;
+    }
+    .nav-btn:hover { background: #fff; color: var(--forest-950); }
+
+    /* Contenido del hero */
+    .hero-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px clamp(20px, 5vw, 64px) 20px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(3.2rem, 8vw, 6.4rem);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -.02em;
+      margin: 0 0 26px;
+    }
+    .hero h1 em { font-style: normal; color: var(--lime); }
+    .hero-sub {
+      max-width: 560px;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.78);
+      margin: 0 auto 34px;
+    }
+
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 10px 10px 24px;
+      background: #fff;
+      color: var(--forest-950);
+      text-decoration: none;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: .98rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(155,234,107,.55); }
+    .btn-cta .arrow {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--forest-950);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .link-ghost {
+      text-decoration: none;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      border-bottom: 1.5px solid transparent;
+      transition: border-color .2s, color .2s;
+    }
+    .link-ghost:hover { color: var(--lime); border-color: var(--lime); }
+
+    .status-pill {
+      margin-top: 36px;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(8px);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+    .dot-live {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(155,234,107,.6); }
+      70%  { box-shadow: 0 0 0 9px rgba(155,234,107,0); }
+      100% { box-shadow: 0 0 0 0 rgba(155,234,107,0); }
+    }
+
+    /* Cifras */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 40px clamp(20px, 5vw, 64px) 48px;
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat span { color: rgba(255,255,255,.75); font-size: .95rem; }
+
+    /* =========================================================
+       BUSCADOR
+       ========================================================= */
+    .search-section {
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 0%, rgba(46,155,99,.28), transparent 70%),
+        var(--forest-900);
+      padding: 88px clamp(16px, 5vw, 64px) 96px;
+    }
+    .section-head { max-width: 1120px; margin: 0 auto 40px; }
+    .section-kicker {
+      font-family: var(--font-display);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+      margin: 0 0 12px;
+    }
+    .section-head p { margin: 0; color: rgba(255,255,255,.7); max-width: 560px; }
+
+    .main-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 30px 60px -24px rgba(0,0,0,.55);
+    }
+    .filters { position: sticky; top: 16px; }
+    @media (max-width: 920px) { .filters { position: static; } }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--field);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 11px 12px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .86rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .mode-tab.active { background: var(--forest-900); color: var(--lime); }
+
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-size: .95rem;
+      font-weight: 500;
+      background: var(--field);
+      color: var(--ink);
+      transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green-600);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(31,122,77,.15);
+    }
+    .input-group { display: flex; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hidden { display: none !important; }
+
+    .btn-gps {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 0 14px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+    .btn-gps:hover { border-color: var(--green-600); color: var(--green-600); }
+    #gps-status {
+      display: block;
+      margin-top: 6px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--green-600);
+    }
+
+    .note {
+      font-size: .82rem;
+      color: var(--muted);
+      background: var(--lime-soft);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+    .note strong { color: var(--ink); }
+
+    .btn-search {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--forest-900);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 10px 10px 10px 24px;
+      font-family: var(--font-body);
+      font-size: .98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-search .arrow {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--forest-950);
+      display: grid;
+      place-items: center;
+    }
+    .btn-search:hover { background: var(--green-600); transform: translateY(-1px); }
+
+    /* Resultados */
+    .status-banner {
+      text-align: center;
+      padding: 44px 24px;
+      color: rgba(255,255,255,.7);
+      background: rgba(255,255,255,.04);
+      border-radius: 26px;
+      border: 1.5px dashed rgba(255,255,255,.2);
+      font-weight: 500;
+    }
+    .status-banner strong { color: var(--lime); }
+
+    .station-card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border: 2px solid transparent;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .station-card:hover { transform: translateY(-2px); box-shadow: 0 24px 40px -22px rgba(0,0,0,.6); }
+    .station-card.best {
+      background: linear-gradient(135deg, var(--lime-soft), #fff 75%);
+      border-color: var(--lime);
+    }
+    @media (max-width: 640px) {
+      .station-card { flex-direction: column; align-items: stretch; }
+      .cost-summary { text-align: left !important; }
+    }
+
+    .rank-pill {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--field);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .station-card.best .rank-pill { background: var(--forest-900); color: var(--lime); border-color: var(--forest-900); }
+
+    .price-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .price-big {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+    .station-card.best .price-big { color: var(--green-600); }
+    .savings-tag {
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--forest-950);
+      background: var(--lime);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .station-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -.02em;
+      margin: 6px 0 4px;
+    }
+    .station-meta { color: var(--muted); font-size: .86rem; }
+
+    .cost-summary { text-align: right; min-width: 190px; }
+    .total-box {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+    .breakdown { font-size: .8rem; color: var(--muted); margin: 4px 0 14px; }
+    .btn-maps {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--forest-900);
+      color: var(--lime);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: .83rem;
+      font-weight: 600;
+      transition: background .2s, color .2s;
+    }
+    .btn-maps:hover { background: var(--green-600); color: #fff; }
+
+    /* =========================================================
+       CÓMO FUNCIONA + FOOTER
+       ========================================================= */
+    .how {
+      background: var(--forest-950);
+      padding: 80px clamp(16px, 5vw, 64px);
+    }
+    .how-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 800px) { .how-grid { grid-template-columns: 1fr; } }
+    .how-card {
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--forest-800), var(--forest-900));
+      border: 1px solid rgba(155,234,107,.15);
+    }
+    .how-num {
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--forest-950);
+      background: var(--lime);
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .how-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: -.03em;
+      margin: 0 0 8px;
+    }
+    .how-card p { margin: 0; color: rgba(255,255,255,.68); font-size: .93rem; }
+    .how .section-head { margin-bottom: 36px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 40px;
+      color: rgba(255,255,255,.45);
+      font-size: .82rem;
+      background: var(--forest-950);
+    }
+
+    /* Responsive nav / stats */
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <nav class="nav">
+      <ul class="nav-links">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#buscar">Buscador</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-body">
+      <h1>Repostar barato,<br/>de <em>salida</em> a <em>destino</em>.</h1>
+      <p class="hero-sub">Calculamos el coste real de tu repostaje sumando el precio del surtidor y el combustible gastado en el desvío. Sin sorpresas, sin vueltas.</p>
+
+      <div class="hero-actions">
+        <a href="#buscar" class="btn-cta">Buscar gasolineras <span class="arrow">→</span></a>
+        <a href="#como-funciona" class="link-ghost">Cómo funciona</a>
+      </div>
+
+      <div class="status-pill">
+        <span class="dot-live"></span>
+        <span id="last-updated">Conectando con datos del Ministerio...</span>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ===================== BUSCADOR ===================== -->
+  <section class="search-section" id="buscar">
+    <div class="section-head">
+      <div class="section-kicker">Buscador</div>
+      <h2>Encuentra la opción más rentable</h2>
+      <p>Indica dónde estás, qué combustible necesitas y cuántos litros vas a repostar.</p>
+    </div>
+
+    <div class="main-grid">
+      <!-- Filtros -->
+      <section class="card filters">
+        <div class="mode-tabs">
+          <button type="button" id="tab-normal" class="mode-tab active" onclick="setMode(false)">Cerca de mí</button>
+          <button type="button" id="tab-trip" class="mode-tab" onclick="setMode(true)">En ruta</button>
+        </div>
+
+        <div class="field">
+          <label for="origin-input">Punto de salida</label>
+          <div class="input-group">
+            <input type="text" id="origin-input" placeholder="Ej: Puerta del Sol, Madrid" />
+            <button type="button" class="btn-gps" onclick="useGPS()">📍 Ubicación</button>
+          </div>
+          <small id="gps-status"></small>
+        </div>
+
+        <div id="trip-options" class="hidden">
+          <div class="field">
+            <label for="dest-input">Destino del viaje</label>
+            <input type="text" id="dest-input" placeholder="Ej: Valencia, España" />
+          </div>
+          <div class="grid-2 field">
+            <div>
+              <label for="detour-km">Desvío máx. (km)</label>
+              <input type="number" id="detour-km" value="5" min="0.5" max="30" step="0.5" />
+            </div>
+            <div>
+              <label for="detour-min">Tiempo máx. (min)</label>
+              <input type="number" id="detour-min" value="10" min="1" max="45" />
+            </div>
+          </div>
+        </div>
+
+        <div id="normal-options" class="field">
+          <label for="max-km">Radio máximo de búsqueda (km)</label>
+          <input type="number" id="max-km" value="15" min="1" max="60" />
+          <label for="max-min" style="margin-top:12px;">Tiempo máximo (min)</label>
+          <input type="number" id="max-min" value="20" min="1" max="60" />
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label for="fuel-select">Combustible</label>
+            <select id="fuel-select">
+              <option value="gasoline_95">Gasolina 95 E5</option>
+              <option value="diesel_a">Diésel A</option>
+              <option value="gasoline_98">Gasolina 98 E5</option>
+              <option value="diesel_premium">Diésel Premium</option>
+            </select>
+          </div>
+          <div>
+            <label for="liters-input">Litros</label>
+            <input type="number" id="liters-input" value="40" min="5" max="120" />
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Estimación activa:</strong> calculado para <strong id="note-liters">40 litros</strong> y un consumo medio de <strong>6,5 L/100 km</strong>.
+        </div>
+
+        <button type="button" class="btn-search" onclick="searchStations()">
+          Buscar la opción más barata <span class="arrow">→</span>
+        </button>
+      </section>
+
+      <!-- Resultados -->
+      <section>
+        <div id="status-msg" class="status-banner">Introduce tu punto de salida o pulsa <strong>📍 Ubicación</strong> para ver las gasolineras más rentables.</div>
+        <div id="results"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== CÓMO FUNCIONA ===================== -->
+  <section class="how" id="como-funciona">
+    <div class="section-head">
+      <div class="section-kicker">Cómo funciona</div>
+      <h2>Tres pasos para ahorrar</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h3>Dinos dónde estás</h3>
+        <p>Escribe tu dirección o usa tu ubicación. En modo ruta, añade también tu destino.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h3>Calculamos el coste real</h3>
+        <p>Sumamos el precio del surtidor y el combustible que gastas en llegar hasta la gasolinera.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h3>Elige y navega</h3>
+        <p>Compara las mejores opciones y abre la ruta directamente en Google Maps.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Precios oficiales del Ministerio</footer>
+
+  <script>
+    let isTripMode = false;
+    let originCoords = null;
+    let usingCurrentLocation = false;
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // Fecha oficial de última actualización
+    fetch("/api/status")
+      .then((res) => res.json())
+      .then((data) => {
+        document.getElementById("last-updated").textContent = `Precios oficiales Ministerio · ${data.updated_at}`;
+      })
+      .catch(() => {
+        document.getElementById("last-updated").textContent = "Base de datos local activa";
+      });
+
+    document.getElementById("liters-input").addEventListener("input", (e) => {
+      document.getElementById("note-liters").textContent = `${e.target.value || 40} litros`;
+    });
+
+    document.getElementById("origin-input").addEventListener("input", () => {
+      usingCurrentLocation = false;
+    });
+
+    function setMode(trip) {
+      isTripMode = trip;
+      document.getElementById("tab-normal").classList.toggle("active", !trip);
+      document.getElementById("tab-trip").classList.toggle("active", trip);
+      document.getElementById("trip-options").classList.toggle("hidden", !trip);
+      document.getElementById("normal-options").classList.toggle("hidden", trip);
+    }
+
+    async function useGPS() {
+      const status = document.getElementById("gps-status");
+      const input = document.getElementById("origin-input");
+      if (!navigator.geolocation) {
+        status.textContent = "Tu navegador no soporta geolocalización.";
+        return;
+      }
+      status.textContent = "Obteniendo tu ubicación...";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          originCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          usingCurrentLocation = true;
+
+          try {
+            const revUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${originCoords.lat}&lon=${originCoords.lon}`;
+            const res = await fetch(revUrl);
+            const data = await res.json();
+            const addr = data.address || {};
+            const place = addr.road || addr.suburb || addr.city || addr.town || addr.village || "";
+            const city = addr.city || addr.town || addr.province || "";
+            const label = [place, city].filter(Boolean).join(", ");
+            input.value = label ? `Mi ubicación (${label})` : `Mi ubicación (${originCoords.lat.toFixed(4)}, ${originCoords.lon.toFixed(4)})`;
+          } catch {
+            input.value = `Mi ubicación (${originCoords.lat.toFixed(4)}, ${originCoords.lon.toFixed(4)})`;
+          }
+          status.textContent = "✓ Ubicación capturada";
+        },
+        () => {
+          status.textContent = "Permiso denegado. Escribe tu ciudad o dirección manualmente.";
+        }
+      );
+    }
+
+    async function geocodeAddress(query) {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=es&limit=1&q=${encodeURIComponent(query)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.length) throw new Error(`No se encontró la dirección: "${query}"`);
+      return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+    }
+
+    async function searchStations() {
+      const statusMsg = document.getElementById("status-msg");
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = "";
+      statusMsg.classList.remove("hidden");
+      statusMsg.textContent = "Analizando gasolineras y calculando desvíos...";
+
+      try {
+        const originText = document.getElementById("origin-input").value.trim();
+        let start = originCoords;
+
+        if (!usingCurrentLocation || !start) {
+          if (!originText) throw new Error("Escribe un punto de salida o pulsa 📍 Ubicación.");
+          start = await geocodeAddress(originText);
+        }
+
+        const params = new URLSearchParams({
+          lat: start.lat,
+          lon: start.lon,
+          fuel: document.getElementById("fuel-select").value,
+          liters: document.getElementById("liters-input").value || 40,
+          limit: 5
+        });
+
+        let dest = null;
+        if (isTripMode) {
+          const destText = document.getElementById("dest-input").value.trim();
+          if (!destText) throw new Error("Introduce un destino para el modo viaje.");
+          dest = await geocodeAddress(destText);
+          params.append("dest_lat", dest.lat);
+          params.append("dest_lon", dest.lon);
+          params.append("max_detour_km", document.getElementById("detour-km").value);
+          params.append("max_detour_minutes", document.getElementById("detour-min").value);
+        } else {
+          params.append("max_km", document.getElementById("max-km").value);
+          params.append("max_minutes", document.getElementById("max-min").value);
+        }
+
+        const response = await fetch(`/api/recommend?${params.toString()}`);
+        const data = await response.json();
+
+        if (!data.stations || data.stations.length === 0) {
+          statusMsg.textContent = "No hay gasolineras dentro de ese límite. Prueba a aumentar los km o minutos.";
+          return;
+        }
+
+        statusMsg.classList.add("hidden");
+        const highestCost = data.stations[data.stations.length - 1].total_cost;
+
+        data.stations.forEach((st, idx) => {
+          const isBest = idx === 0;
+          const savings = (highestCost - st.total_cost).toFixed(2);
+
+          const detourLabel = isTripMode
+            ? `Desvío: +${st.extra_km} km (~${st.extra_minutes} min)`
+            : `A ${st.distance_km} km (~${st.extra_minutes} min)`;
+
+          const mapsUrl = isTripMode && dest
+            ? `https://www.google.com/maps/dir/?api=1&origin=${start.lat},${start.lon}&waypoints=${st.latitude},${st.longitude}&destination=${dest.lat},${dest.lon}`
+            : `https://www.google.com/maps/dir/?api=1&destination=${st.latitude},${st.longitude}`;
+
+          const card = document.createElement("div");
+          card.className = `station-card ${isBest ? "best" : ""}`;
+          card.innerHTML = `
+            <div>
+              <span class="rank-pill">${isBest ? "★ MEJOR OPCIÓN" : `OPCIÓN #${idx + 1}`}</span>
+              <div class="price-row">
+                <span class="price-big">${st.price.toFixed(3)} €/L</span>
+                ${isBest && parseFloat(savings) > 0 ? `<span class="savings-tag">Ahorras ${savings} €</span>` : ""}
+              </div>
+              <div class="station-title">${esc(st.brand)} · ${esc(st.municipality)}</div>
+              <div class="station-meta">
+                📍 ${esc(st.address)}<br/>
+                🚗 ${esc(detourLabel)} · 🕒 ${esc(st.schedule)}
+              </div>
+            </div>
+            <div class="cost-summary">
+              <div class="total-box">Total: ${st.total_cost.toFixed(2)} €</div>
+              <div class="breakdown">
+                Surtidor: ${st.fuel_cost.toFixed(2)} €<br/>
+                Viaje/desvío: +${st.trip_cost.toFixed(2)} €
+              </div>
+              <a class="btn-maps" href="${mapsUrl}" target="_blank" rel="noopener">Abrir ruta en Maps ↗</a>
+            </div>
+          `;
+          resultsDiv.appendChild(card);
+        });
+      } catch (err) {
+        statusMsg.classList.remove("hidden");
+        statusMsg.textContent = `⚠️ ${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
