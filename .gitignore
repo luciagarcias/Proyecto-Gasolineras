@@ -5,3 +5,4 @@ __pycache__/
 .ipynb_checkpoints/
 *.sqlite
 .env
+# Archivos y carpetas ignorados por Git
